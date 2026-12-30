@@ -7,6 +7,7 @@ retry.onclick = () => location.reload();
 window.addEventListener('hashchange', () => location.reload());
 
 function message(title = invalid, note = '请联系分享者获取新的演示链接', canRetry = false) {
+  document.querySelector('main')?.remove();
   document.title = title;
   gate.querySelector('strong').textContent = title;
   gate.querySelector('p').textContent = note;
@@ -99,7 +100,7 @@ function replayDocument(replay) {
 }
 
 function resources({seals}, key, owner) {
-  let handWorker, imagingWorker, metadata, replay;
+  let handWorker, volumeWorker, imagingWorker, metadata, replay;
   async function read(name) {
     const bytes = new Uint8Array(await (await download(name)).arrayBuffer());
     return unseal(key, name, bytes);
@@ -113,11 +114,13 @@ function resources({seals}, key, owner) {
       if (scene === 'campus') {
         metadata = data.metadata;
         handWorker = blobUrl(data.scripts['campus-hand.js'], 'text/javascript');
+        volumeWorker = blobUrl(data.scripts['campus-volume.js'], 'text/javascript');
       }
       if (scene === 'quant') replay = replayDocument(data.replay);
       await Promise.all(Object.values(data.scripts).map(startScript));
     },
     get handWorker() { return handWorker; },
+    get volumeWorker() { return volumeWorker; },
     get imagingWorker() { return imagingWorker; },
     replay: theme => replay.replace('<html ', '<html data-theme="' + (theme === 'light' ? 'light' : 'dark') + '" '),
     async registration(file) {
@@ -152,7 +155,11 @@ async function show(deck, key, owner) {
   window.deckBundle = resources(deck, key, owner);
   document.title = parsed.title;
   document.head.append(...parsed.head.querySelectorAll('style'));
-  document.body.append(...parsed.body.childNodes);
+  // Keep the same composited ring alive through decryption, warm-up and
+  // the first frames of the cover. Replacing it can flash on mobile GPUs.
+  const stage = parsed.querySelector('main');
+  stage.querySelector('#loadingRing').remove();
+  document.querySelector('main').append(...stage.childNodes);
   // Preserve classic-script evaluation order and each file's lexical scope.
   let startupError;
   const onError = event => { startupError = event.error || new Error(event.message); };
@@ -163,10 +170,6 @@ async function show(deck, key, owner) {
   } finally {
     window.removeEventListener('error', onError);
   }
-  // Keep the same rotation across the link check and the deck's warm-up.
-  const spinner = document.getElementById('loadingRing')?.getAnimations()[0];
-  const phase = gate.getAnimations().find(a => a.animationName === 'load-orbit')?.currentTime;
-  if (spinner && phase != null) spinner.currentTime = phase;
   gate.remove();
 }
 

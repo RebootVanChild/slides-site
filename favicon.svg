@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#eb431b" stop-opacity=".32"/>
+      <stop offset=".55" stop-color="#eb431b" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#eb431b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(32 32) rotate(-23)" fill="none" stroke="url(#ink)" stroke-width="3.1">
+    <ellipse cy="-24.5" rx="14" ry="3.9"/>
+    <ellipse cy="-17.5" rx="22.6" ry="6.3"/>
+    <ellipse cy="-10.5" rx="26.9" ry="7.5"/>
+    <ellipse cy="-3.5" rx="28.8" ry="8"/>
+    <ellipse cy="3.5" rx="28.8" ry="8"/>
+    <ellipse cy="10.5" rx="26.9" ry="7.5"/>
+    <ellipse cy="17.5" rx="22.6" ry="6.3"/>
+    <ellipse cy="24.5" rx="14" ry="3.9"/>
+  </g>
+</svg>

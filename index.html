@@ -7,16 +7,22 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#f7f6f0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline' blob:; img-src 'self' blob: data:; connect-src 'self'; worker-src blob:; frame-src blob: http://127.0.0.1:18081; base-uri 'none'; form-action 'none'">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
   <title>演示</title>
   <style>
     html { -webkit-text-size-adjust:100%;text-size-adjust:100% }
+    html,body {width:100%;height:100%;margin:0;overflow:hidden;background:#f7f6f0}
+    body {container-type:size}
+    main {position:absolute;inset:0;overflow:clip;isolation:isolate;container-type:size}
     #share-gate {
-      position:fixed;inset:0;z-index:9999;overflow:hidden;color:#191a17;
+      position:absolute;inset:0;z-index:9999;overflow:hidden;color:#191a17;
       display:grid;place-items:center;container-type:size;
       background:#f7f6f0 radial-gradient(circle,#58544634 .8px,transparent 1px) center/32px 32px;
       font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
       -webkit-font-smoothing:antialiased;
+    }
+    @media (pointer:coarse) and (orientation:portrait) {
+      main,#share-gate {inset:0 auto auto 0;width:100cqh;height:100cqw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
     }
     #share-gate::before {
       content:"";position:absolute;inset:0;
@@ -29,29 +35,30 @@
     #share-gate p {margin:1.55cqw 0 0;font-size:1.58cqw;color:#625f57;letter-spacing:.03em}
     #share-gate svg {position:absolute;width:36%;top:50%;left:73%;transform:translate(-50%,-50%);color:#eb431b;fill:none}
     #share-gate button {margin-top:2cqw;padding:0;border:0;background:none;font:inherit;color:#b62e0e;cursor:pointer}
-    #share-gate[data-state="busy"] {background:#f7f6f0}
-    #share-gate[data-state="busy"] .notice {visibility:hidden}
-    #share-gate[data-state="busy"] svg {visibility:hidden}
-    #share-gate[data-state="busy"]::after{
-      content:"";position:absolute;
-    width:min(6.3225vw,11.24vh);aspect-ratio:1;border-radius:50%;
-    background:conic-gradient(#eb431b32 0deg 115deg,#eb431b 310deg,#eb431b32);
-    -webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--stroke) - .5px),#000 calc(100% - var(--stroke) + .5px),#000 calc(100% - .5px),transparent);
-    mask:radial-gradient(closest-side,transparent calc(100% - var(--stroke) - .5px),#000 calc(100% - var(--stroke) + .5px),#000 calc(100% - .5px),transparent);
-    --stroke:clamp(1.35px,min(.16vw,.285vh),3px);
-    animation:load-orbit 1.15s linear infinite;
+    #share-gate[data-state="busy"] {display:none}
+    #loadingRing {
+      position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;z-index:3;
+      width:min(6.3225cqw,11.24cqh);aspect-ratio:1;border-radius:50%;
+      background:conic-gradient(#eb431b32 0deg 115deg,#eb431b 310deg,#eb431b32);
+      -webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--stroke) - .5px),#000 calc(100% - var(--stroke) + .5px),#000 calc(100% - .5px),transparent);
+      mask:radial-gradient(closest-side,transparent calc(100% - var(--stroke) - .5px),#000 calc(100% - var(--stroke) + .5px),#000 calc(100% - .5px),transparent);
+      --stroke:clamp(1.35px,min(.16cqw,.285cqh),3px);
+      will-change:transform;animation:load-orbit 1.15s linear infinite;
     }
     @keyframes load-orbit{to{transform:rotate(1turn)}}
-    @media(prefers-reduced-motion:reduce){#share-gate[data-state="busy"]::after{animation:none}}
+    @media(prefers-reduced-motion:reduce){#loadingRing{animation:none}}
     @media (prefers-reduced-motion:no-preference) {
       #share-gate:not([data-state="busy"]) .sheet {animation:gate-enter .45s ease-out}
       @keyframes gate-enter {from{opacity:0}to{opacity:1}}
     }
   </style>
-  <script type="module" src="viewer.js"></script>
+  <script type="module" src="viewer.js?v=2"></script>
 </head>
 <body>
-  <noscript><style>#share-gate{display:none}</style>请启用 JavaScript 后重新打开演示链接</noscript>
+  <noscript><style>#share-gate,main{display:none}</style>请启用 JavaScript 后重新打开演示链接</noscript>
+  <main aria-busy="true">
+    <div id="loadingRing" role="progressbar" aria-label="正在准备演示"></div>
+  </main>
   <div id="share-gate" data-state="busy">
     <div class="sheet">
       <div class="notice" role="status">
