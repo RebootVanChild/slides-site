@@ -12,6 +12,7 @@ function message(title = invalid, note = '请联系分享者获取新的演示�
   gate.querySelector('p').textContent = note;
   retry.hidden = !canRetry;
   gate.dataset.state = 'notice';
+  if (!gate.querySelector('ellipse')) drawMark();
 }
 
 // Match the opening sphere's 24 latitudes and 26-second orbit without loading the deck.
@@ -98,7 +99,7 @@ function replayDocument(replay) {
 }
 
 function resources({seals}, key, owner) {
-  let handWorker, metadata, replay;
+  let handWorker, imagingWorker, metadata, replay;
   async function read(name) {
     const bytes = new Uint8Array(await (await download(name)).arrayBuffer());
     return unseal(key, name, bytes);
@@ -108,7 +109,7 @@ function resources({seals}, key, owner) {
     async chapter(scene) {
       if (!['uih', 'quant', 'campus'].includes(scene)) throw new Error('未知章节');
       const data = await unpack(await read(scene + '.enc'));
-      // No Worker, dashboard, or geographic data is constructed at startup.
+      if (scene === 'uih') imagingWorker = blobUrl(data.scripts['uih-imaging.js'], 'text/javascript');
       if (scene === 'campus') {
         metadata = data.metadata;
         handWorker = blobUrl(data.scripts['campus-hand.js'], 'text/javascript');
@@ -117,6 +118,7 @@ function resources({seals}, key, owner) {
       await Promise.all(Object.values(data.scripts).map(startScript));
     },
     get handWorker() { return handWorker; },
+    get imagingWorker() { return imagingWorker; },
     replay: theme => replay.replace('<html ', '<html data-theme="' + (theme === 'light' ? 'light' : 'dark') + '" '),
     async registration(file) {
       if (file.split('?')[0] === 'volumes.json') return Response.json(metadata);
@@ -161,11 +163,14 @@ async function show(deck, key, owner) {
   } finally {
     window.removeEventListener('error', onError);
   }
+  // Keep the same rotation across the link check and the deck's warm-up.
+  const spinner = document.getElementById('loadingRing')?.getAnimations()[0];
+  const phase = gate.getAnimations().find(a => a.animationName === 'load-orbit')?.currentTime;
+  if (spinner && phase != null) spinner.currentTime = phase;
   gate.remove();
 }
 
 async function boot() {
-  drawMark();
   let token;
   try { token = decodeToken(location.hash.slice(1)); }
   catch { return message(); }

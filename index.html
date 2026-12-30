@@ -29,11 +29,22 @@
     #share-gate p {margin:1.55cqw 0 0;font-size:1.58cqw;color:#625f57;letter-spacing:.03em}
     #share-gate svg {position:absolute;width:36%;top:50%;left:73%;transform:translate(-50%,-50%);color:#eb431b;fill:none}
     #share-gate button {margin-top:2cqw;padding:0;border:0;background:none;font:inherit;color:#b62e0e;cursor:pointer}
+    #share-gate[data-state="busy"] {background:#f7f6f0}
     #share-gate[data-state="busy"] .notice {visibility:hidden}
-    #share-gate[data-state="busy"] svg {opacity:0}
+    #share-gate[data-state="busy"] svg {visibility:hidden}
+    #share-gate[data-state="busy"]::after{
+      content:"";position:absolute;
+    width:min(6.3225vw,11.24vh);aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(#eb431b32 0deg 115deg,#eb431b 310deg,#eb431b32);
+    -webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--stroke) - .5px),#000 calc(100% - var(--stroke) + .5px),#000 calc(100% - .5px),transparent);
+    mask:radial-gradient(closest-side,transparent calc(100% - var(--stroke) - .5px),#000 calc(100% - var(--stroke) + .5px),#000 calc(100% - .5px),transparent);
+    --stroke:clamp(1.35px,min(.16vw,.285vh),3px);
+    animation:load-orbit 1.15s linear infinite;
+    }
+    @keyframes load-orbit{to{transform:rotate(1turn)}}
+    @media(prefers-reduced-motion:reduce){#share-gate[data-state="busy"]::after{animation:none}}
     @media (prefers-reduced-motion:no-preference) {
       #share-gate:not([data-state="busy"]) .sheet {animation:gate-enter .45s ease-out}
-      #share-gate[data-state="busy"] svg {animation:gate-enter .4s .25s both}
       @keyframes gate-enter {from{opacity:0}to{opacity:1}}
     }
   </style>
