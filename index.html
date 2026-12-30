@@ -10,8 +10,10 @@
   <link rel="icon" href="data:,">
   <title>演示</title>
   <style>
+    html { -webkit-text-size-adjust:100%;text-size-adjust:100% }
     #share-gate {
       position:fixed;inset:0;z-index:9999;overflow:hidden;color:#191a17;
+      display:grid;place-items:center;container-type:size;
       background:#f7f6f0 radial-gradient(circle,#58544634 .8px,transparent 1px) center/32px 32px;
       font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
       -webkit-font-smoothing:antialiased;
@@ -21,7 +23,7 @@
       background:radial-gradient(ellipse 33% 37% at 32% 50%,#f7f6f0 39%,transparent),
                  radial-gradient(ellipse 24% 41% at 73% 50%,#f7f6f0 50%,transparent);
     }
-    #share-gate .sheet {position:absolute;inset:0;margin:auto;width:min(100vw,177.778vh);aspect-ratio:16/9;container-type:inline-size}
+    #share-gate .sheet {position:relative;width:min(100cqw,100cqh * 16 / 9);aspect-ratio:16/9;container-type:inline-size}
     #share-gate .notice {position:absolute;top:50%;left:11%;width:44%;transform:translateY(-50%)}
     #share-gate strong {display:block;font-size:4cqw;letter-spacing:-.035em;font-weight:610}
     #share-gate p {margin:1.55cqw 0 0;font-size:1.58cqw;color:#625f57;letter-spacing:.03em}
@@ -33,13 +35,6 @@
       #share-gate:not([data-state="busy"]) .sheet {animation:gate-enter .45s ease-out}
       #share-gate[data-state="busy"] svg {animation:gate-enter .4s .25s both}
       @keyframes gate-enter {from{opacity:0}to{opacity:1}}
-    }
-    @media (max-aspect-ratio:1/1) {
-      #share-gate .sheet {aspect-ratio:3/4}
-      #share-gate svg {top:31%;left:50%;width:60%}
-      #share-gate .notice {top:72%;left:0;width:100%;text-align:center}
-      #share-gate strong {font-size:7.5cqw}
-      #share-gate p {font-size:3.7cqw;margin-top:3cqw}
     }
   </style>
   <script type="module" src="viewer.js"></script>
