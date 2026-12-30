@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#f7f6f0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline' blob:; img-src 'self' blob: data:; connect-src 'self'; worker-src blob:; frame-src blob: http://127.0.0.1:18081; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>演示</title>
+  <style>
+    #share-gate {
+      position:fixed;inset:0;z-index:9999;overflow:hidden;color:#191a17;
+      background:#f7f6f0 radial-gradient(circle,#58544634 .8px,transparent 1px) center/32px 32px;
+      font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    #share-gate::before {
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(ellipse 33% 37% at 32% 50%,#f7f6f0 39%,transparent),
+                 radial-gradient(ellipse 24% 41% at 73% 50%,#f7f6f0 50%,transparent);
+    }
+    #share-gate .sheet {position:absolute;inset:0;margin:auto;width:min(100vw,177.778vh);aspect-ratio:16/9;container-type:inline-size}
+    #share-gate .notice {position:absolute;top:50%;left:11%;width:44%;transform:translateY(-50%)}
+    #share-gate strong {display:block;font-size:4cqw;letter-spacing:-.035em;font-weight:610}
+    #share-gate p {margin:1.55cqw 0 0;font-size:1.58cqw;color:#625f57;letter-spacing:.03em}
+    #share-gate svg {position:absolute;width:36%;top:50%;left:73%;transform:translate(-50%,-50%);color:#eb431b;fill:none}
+    #share-gate button {margin-top:2cqw;padding:0;border:0;background:none;font:inherit;color:#b62e0e;cursor:pointer}
+    #share-gate[data-state="busy"] .notice {visibility:hidden}
+    #share-gate[data-state="busy"] svg {opacity:0}
+    @media (prefers-reduced-motion:no-preference) {
+      #share-gate:not([data-state="busy"]) .sheet {animation:gate-enter .45s ease-out}
+      #share-gate[data-state="busy"] svg {animation:gate-enter .4s .25s both}
+      @keyframes gate-enter {from{opacity:0}to{opacity:1}}
+    }
+    @media (max-aspect-ratio:1/1) {
+      #share-gate .sheet {aspect-ratio:3/4}
+      #share-gate svg {top:31%;left:50%;width:60%}
+      #share-gate .notice {top:72%;left:0;width:100%;text-align:center}
+      #share-gate strong {font-size:7.5cqw}
+      #share-gate p {font-size:3.7cqw;margin-top:3cqw}
+    }
+  </style>
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <noscript><style>#share-gate{display:none}</style>请启用 JavaScript 后重新打开演示链接</noscript>
+  <div id="share-gate" data-state="busy">
+    <div class="sheet">
+      <div class="notice" role="status">
+        <strong>链接无效或已过期</strong>
+        <p>请联系分享者获取新的演示链接</p>
+        <button type="button" hidden>重新载入</button>
+      </div>
+      <svg viewBox="-175 -175 350 350" aria-hidden="true">
+        <defs>
+          <linearGradient id="gate-depth" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.38" stop-color="currentColor" stop-opacity=".24"/>
+            <stop offset="0.62" stop-color="currentColor" stop-opacity=".92"/>
+            <stop offset="1" stop-color="currentColor"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#gate-depth)" stroke-width="1.05"></g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
